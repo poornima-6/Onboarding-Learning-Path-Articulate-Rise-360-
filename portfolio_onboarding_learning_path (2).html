@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding Learning Path — Poornima K | L&D Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f1523;
+    --ink-soft: #3a4259;
+    --ink-muted: #7a849e;
+    --gold: #c8973a;
+    --gold-light: #f5e9cf;
+    --gold-pale: #fdf8ef;
+    --surface: #ffffff;
+    --surface-2: #f6f7fa;
+    --border: #e4e7f0;
+    --teal: #1a7a6e;
+    --teal-light: #d2eeeb;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 14px; color: var(--ink-muted); text-decoration: none; font-weight: 400; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 90% at 80% 50%, rgba(200,151,58,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-left {
+    padding: 8rem 4rem 6rem 6rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,151,58,0.15);
+    border: 1px solid rgba(200,151,58,0.35);
+    color: var(--gold);
+    font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-tag::before { content: '●'; font-size: 8px; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.12;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-desc {
+    font-size: 17px; color: rgba(255,255,255,0.65);
+    max-width: 440px; line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+  .hero-meta {
+    display: flex; gap: 3rem; flex-wrap: wrap;
+  }
+  .hero-stat { }
+  .hero-stat .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem; color: var(--gold); line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px;
+  }
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem; position: relative; z-index: 1;
+  }
+  .hero-visual {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    width: 100%; max-width: 380px;
+  }
+  .hv-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .1em;
+    color: rgba(255,255,255,0.35); margin-bottom: 1.5rem;
+  }
+  .hv-path { display: flex; flex-direction: column; gap: 0; }
+  .hv-step {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .hv-step:last-child { border-bottom: none; }
+  .hv-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(200,151,58,0.2); border: 1px solid rgba(200,151,58,0.4);
+    color: var(--gold); font-size: 13px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .hv-step-title { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85); }
+  .hv-step-desc { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .progress-bar {
+    height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-top: 1.5rem;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold) 0%, #e8b94a 100%);
+  }
+  .hv-progress-row { display: flex; justify-content: space-between; margin-top: 8px; }
+  .hv-progress-label { font-size: 11px; color: rgba(255,255,255,0.35); }
+  .hv-progress-val { font-size: 11px; color: var(--gold); }
+
+  /* ── SECTION ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  .section-label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--gold); font-weight: 500; margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--ink); line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+  .section-body {
+    font-size: 17px; color: var(--ink-soft);
+    max-width: 600px; line-height: 1.8;
+  }
+
+  /* ── IMPACT METRICS ── */
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: var(--border); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden;
+    margin-top: 4rem;
+  }
+  .metric-card {
+    background: var(--surface); padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .metric-card .big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem; color: var(--ink); line-height: 1;
+    margin-bottom: .4rem;
+  }
+  .metric-card .big span { color: var(--gold); }
+  .metric-card .metric-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: .3rem; }
+  .metric-card .metric-sub { font-size: 13px; color: var(--ink-muted); }
+
+  /* ── APPROACH ── */
+  .approach-bg { background: var(--gold-pale); }
+  .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .approach-steps { display: flex; flex-direction: column; gap: 0; margin-top: 3rem; }
+  .approach-step {
+    display: flex; gap: 1.5rem; padding: 1.75rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .approach-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gold); color: #fff;
+    font-family: 'DM Serif Display', serif; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-body {}
+  .step-name { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: .25rem; }
+  .step-text { font-size: 14px; color: var(--ink-muted); line-height: 1.65; }
+
+  /* features card stack */
+  .features-stack { display: flex; flex-direction: column; gap: 1rem; margin-top: 3rem; }
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .feat-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--gold-light); color: var(--gold);
+    font-size: 18px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .feat-title { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .feat-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; line-height: 1.6; }
+
+  /* ── PROCESS TIMELINE ── */
+  .addie-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5px;
+    background: var(--border); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden; margin-top: 3rem;
+  }
+  .addie-col {
+    background: var(--surface); padding: 2rem 1.25rem;
+    position: relative;
+  }
+  .addie-col::after {
+    content: '→';
+    position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+    color: var(--ink-muted); font-size: 14px; z-index: 1;
+  }
+  .addie-col:last-child::after { display: none; }
+  .addie-letter {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem; color: var(--gold); margin-bottom: .25rem;
+  }
+  .addie-word { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: .75rem; }
+  .addie-points { list-style: none; }
+  .addie-points li {
+    font-size: 12px; color: var(--ink-muted); padding: .3rem 0;
+    border-bottom: 1px solid var(--border); line-height: 1.5;
+  }
+  .addie-points li:last-child { border-bottom: none; }
+  .addie-points li::before { content: '·  '; color: var(--gold); font-weight: 700; }
+
+  /* ── TOOLS ── */
+  .tools-section { background: var(--ink); }
+  .tools-section .section-title { color: #fff; }
+  .tools-section .section-body { color: rgba(255,255,255,0.55); }
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem;
+  }
+  .tool-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color .2s, background .2s;
+  }
+  .tool-card:hover {
+    background: rgba(200,151,58,0.08);
+    border-color: rgba(200,151,58,0.25);
+  }
+  .tool-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 1rem;
+  }
+  .tool-name { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.85); margin-bottom: .25rem; }
+  .tool-desc { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+  /* ── OUTCOMES ── */
+  .outcomes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-top: 4rem; }
+  .outcome-item { display: flex; gap: 1rem; margin-bottom: 2rem; }
+  .outcome-item:last-child { margin-bottom: 0; }
+  .outcome-bar {
+    width: 4px; border-radius: 2px; background: var(--gold); min-height: 100%; flex-shrink: 0;
+    align-self: stretch;
+  }
+  .outcome-title { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: .35rem; }
+  .outcome-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.7; }
+  .comparison-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 2rem;
+  }
+  .compare-title { font-size: 14px; font-weight: 500; color: var(--ink-muted); margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+  .compare-row { margin-bottom: 1.5rem; }
+  .compare-row:last-child { margin-bottom: 0; }
+  .compare-label { font-size: 13px; color: var(--ink-soft); margin-bottom: .5rem; }
+  .bar-track { height: 8px; background: var(--border); border-radius: 4px; position: relative; overflow: hidden; }
+  .bar-before { height: 100%; border-radius: 4px; background: #d1d9e6; }
+  .bar-after { height: 100%; border-radius: 4px; background: var(--gold); position: absolute; top: 0; left: 0; }
+  .bar-vals { display: flex; justify-content: space-between; margin-top: 5px; }
+  .bar-val-label { font-size: 12px; color: var(--ink-muted); }
+  .bar-val-label span { font-weight: 500; color: var(--ink); }
+
+  /* ── TESTIMONIAL ── */
+  .quote-section { background: var(--gold-pale); }
+  .quote-block {
+    border-left: 4px solid var(--gold);
+    padding: 2rem 2.5rem;
+    background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0;
+    max-width: 750px; margin: 3rem auto 0;
+  }
+  .quote-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: var(--ink); line-height: 1.5;
+    font-style: italic; margin-bottom: 1.25rem;
+  }
+  .quote-attr { font-size: 13px; color: var(--ink-muted); }
+  .quote-attr strong { color: var(--ink); }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+  .about-card {
+    background: var(--gold-pale); border: 1px solid #edd99a;
+    border-radius: var(--radius-lg); padding: 2rem; text-align: center;
+  }
+  .avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--gold); color: #fff;
+    font-family: 'DM Serif Display', serif; font-size: 28px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .about-name { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--ink); margin-bottom: .25rem; }
+  .about-title { font-size: 13px; color: var(--gold); font-weight: 500; margin-bottom: 1rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1rem; }
+  .tag {
+    font-size: 11px; padding: 4px 10px; border-radius: 100px;
+    background: rgba(200,151,58,0.15); color: #a07010; font-weight: 500; border: 1px solid rgba(200,151,58,0.25);
+  }
+  .certs { list-style: none; margin-top: 2rem; }
+  .cert-item {
+    display: flex; gap: .75rem; align-items: flex-start;
+    padding: .8rem 0; border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .cert-item:last-child { border-bottom: none; }
+  .cert-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 6px; }
+  .cert-text { color: var(--ink-soft); }
+  .cert-text strong { color: var(--ink); display: block; }
+  .exp-items { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .exp-item {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface-2);
+  }
+  .exp-role { font-size: 15px; font-weight: 500; color: var(--ink); }
+  .exp-org { font-size: 13px; color: var(--gold); margin: 2px 0; }
+  .exp-period { font-size: 12px; color: var(--ink-muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.45);
+    text-align: center; padding: 3rem;
+    font-size: 13px;
+  }
+  footer strong { color: rgba(255,255,255,0.7); }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── UTIL ── */
+  .divider { height: 1px; background: var(--border); }
+
+  /* ── PROBLEM STATEMENT ── */
+  .problem-section { background: var(--ink); }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .problem-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .problem-item:last-child { border-bottom: none; }
+  .problem-icon {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(220,60,60,0.15); border: 1px solid rgba(220,60,60,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .problem-title { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.85); margin-bottom: 3px; }
+  .problem-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+  .solution-bridge {
+    background: rgba(200,151,58,0.08); border: 1px solid rgba(200,151,58,0.2);
+    border-radius: var(--radius-lg); padding: 2rem;
+  }
+  .bridge-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); margin-bottom: 1rem; }
+  .bridge-flow { display: flex; flex-direction: column; gap: .75rem; }
+  .bridge-step {
+    display: flex; align-items: center; gap: .75rem;
+    font-size: 14px; color: rgba(255,255,255,0.7);
+  }
+  .bridge-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
+  }
+  .bridge-arrow { color: var(--gold); font-size: 18px; margin-left: .25rem; }
+
+  /* ── MY ROLE ── */
+  .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .role-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+  }
+  .role-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--gold-light); color: var(--gold);
+    font-size: 20px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .role-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: .4rem; }
+  .role-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.65; }
+  .role-badge {
+    display: inline-block; margin-top: .75rem;
+    font-size: 11px; padding: 3px 10px; border-radius: 100px;
+    background: rgba(200,151,58,0.12); color: #a07010; border: 1px solid rgba(200,151,58,0.2);
+  }
+
+  /* ── ARTIFACTS ── */
+  .artifacts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .artifact-card {
+    border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--surface); transition: box-shadow .2s;
+  }
+  .artifact-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+  .artifact-preview {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .artifact-preview.rise { background: linear-gradient(135deg, #1a2a4a 0%, #0f1523 100%); }
+  .artifact-preview.scenario { background: linear-gradient(135deg, #1a3a2a 0%, #0f2318 100%); }
+  .artifact-preview.quiz { background: linear-gradient(135deg, #2a1a0a 0%, #1a0f05 100%); }
+  .artifact-mock {
+    width: 85%; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
+    padding: 1rem; font-size: 11px;
+  }
+  .mock-bar { height: 6px; border-radius: 3px; background: var(--gold); opacity: 0.7; margin-bottom: .6rem; }
+  .mock-bar.short { width: 60%; }
+  .mock-line { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.15); margin-bottom: .4rem; }
+  .mock-line.w80 { width: 80%; }
+  .mock-line.w60 { width: 60%; }
+  .mock-line.w90 { width: 90%; }
+  .mock-btn {
+    margin-top: .75rem; display: inline-block; padding: 4px 12px; border-radius: 4px;
+    background: var(--gold); font-size: 10px; color: #fff; font-weight: 500;
+  }
+  .mock-choice {
+    display: flex; align-items: center; gap: 6px; margin-bottom: .4rem;
+  }
+  .mock-radio { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); flex-shrink: 0; }
+  .mock-radio.sel { background: var(--gold); border-color: var(--gold); }
+  .artifact-info { padding: 1rem 1.25rem; }
+  .artifact-type { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: .3rem; }
+  .artifact-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: .3rem; }
+  .artifact-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+
+  /* ── CTA ── */
+  .cta-section { background: var(--ink); }
+  .cta-inner { text-align: center; max-width: 600px; margin: 0 auto; }
+  .cta-inner .section-title { color: #fff; }
+  .cta-inner .section-body { color: rgba(255,255,255,0.5); margin: 0 auto 2.5rem; }
+  .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: #fff; text-decoration: none;
+    font-size: 14px; font-weight: 500; padding: 12px 28px; border-radius: 100px;
+    transition: opacity .2s;
+  }
+  .btn-primary:hover { opacity: .88; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 14px; font-weight: 400; padding: 12px 28px; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.2); transition: border-color .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .badge {
+    display: inline-block; font-size: 12px; padding: 4px 12px; border-radius: 100px;
+    background: var(--teal-light); color: var(--teal); font-weight: 500;
+    margin-left: 1rem; vertical-align: middle;
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 2rem 4rem; }
+    .container { padding: 0 1.5rem; }
+    .metrics-grid { grid-template-columns: 1fr; }
+    .approach-grid, .outcomes-grid, .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .addie-grid { grid-template-columns: 1fr 1fr; }
+    .addie-col::after { display: none; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .problem-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .role-grid { grid-template-columns: 1fr; }
+    .artifacts-grid { grid-template-columns: 1fr; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Poornima K</a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#myrole">My Role</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#artifacts">Artifacts</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">L&amp;D Portfolio · ZingHR · 2024–Present</div>
+    <h1>Onboarding<br><em>Learning Path</em><br>Design</h1>
+    <p class="hero-desc">
+      A structured, role-based onboarding journey built entirely in Articulate Rise 360 — enabling 150+ employees annually to reach full productivity 20% faster.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-stat">
+        <div class="num">150<span>+</span></div>
+        <div class="label">Employees onboarded annually</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">20<span>%</span></div>
+        <div class="label">Reduction in time-to-productivity</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">85<span>%</span></div>
+        <div class="label">Course completion rate</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hv-label">Onboarding Journey Overview</div>
+      <div class="hv-path">
+        <div class="hv-step">
+          <div class="hv-num">1</div>
+          <div>
+            <div class="hv-step-title">Pre-boarding Essentials</div>
+            <div class="hv-step-desc">Policy overview · Culture · Tools access</div>
+          </div>
+        </div>
+        <div class="hv-step">
+          <div class="hv-num">2</div>
+          <div>
+            <div class="hv-step-title">Role-Based Foundation</div>
+            <div class="hv-step-desc">Function-specific modules · System walkthroughs</div>
+          </div>
+        </div>
+        <div class="hv-step">
+          <div class="hv-num">3</div>
+          <div>
+            <div class="hv-step-title">Process Scenarios</div>
+            <div class="hv-step-desc">Branching scenarios · Real-world case studies</div>
+          </div>
+        </div>
+        <div class="hv-step">
+          <div class="hv-num">4</div>
+          <div>
+            <div class="hv-step-title">Assessments & Certification</div>
+            <div class="hv-step-desc">Knowledge checks · SCORM tracking · Badge</div>
+          </div>
+        </div>
+        <div class="hv-step">
+          <div class="hv-num">5</div>
+          <div>
+            <div class="hv-step-title">30-60-90 Day Milestone Check</div>
+            <div class="hv-step-desc">Performance alignment · Manager dashboard</div>
+          </div>
+        </div>
+      </div>
+      <div class="progress-bar" style="margin-top:1.5rem;">
+        <div class="progress-fill" style="width:85%;"></div>
+      </div>
+      <div class="hv-progress-row">
+        <span class="hv-progress-label">Avg. Completion Rate</span>
+        <span class="hv-progress-val">85%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM STATEMENT -->
+<section id="problem" class="problem-section">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <div class="section-label" style="color:rgba(200,151,58,0.9);">The Challenge</div>
+        <h2 class="section-title" style="color:#fff;">The problem<br>we set out to solve</h2>
+        <p class="section-body" style="color:rgba(255,255,255,0.5);">
+          Before this program was built, onboarding at ZingHR was fragmented, inconsistent, and heavily dependent on managers — resulting in measurable performance gaps.
+        </p>
+        <div style="margin-top:2.5rem;">
+          <div class="problem-item">
+            <div class="problem-icon">📉</div>
+            <div>
+              <div class="problem-title">Low Completion Rates — 68%</div>
+              <div class="problem-desc">Existing onboarding content lacked engagement. Learners dropped off mid-way, leaving critical knowledge gaps unaddressed before day 30.</div>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon">⏱️</div>
+            <div>
+              <div class="problem-title">Long Ramp-Up Time — 4 Weeks</div>
+              <div class="problem-desc">New hires took up to 4 weeks to reach full productivity, creating excessive manager dependency and delaying business contribution.</div>
+            </div>
+          </div>
+          <div class="problem-item">
+            <div class="problem-icon">🗂️</div>
+            <div>
+              <div class="problem-title">No Structured Onboarding Path</div>
+              <div class="problem-desc">Content was scattered across emails, PDFs, and ad-hoc sessions — with no role-based structure, tracking, or consistent learner experience.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="solution-bridge">
+          <div class="bridge-label">How we turned it around</div>
+          <div class="bridge-flow">
+            <div class="bridge-step"><div class="bridge-dot"></div>Conducted TNA with HR leads & business heads to map real gaps</div>
+            <div class="bridge-step"><div class="bridge-dot"></div>Designed role-based learning journeys using ADDIE methodology</div>
+            <div class="bridge-step"><div class="bridge-dot"></div>Built engaging microlearning modules in Articulate Rise 360</div>
+            <div class="bridge-step"><div class="bridge-dot"></div>Deployed SCORM content via LMS with automated tracking</div>
+            <div class="bridge-step"><div class="bridge-dot"></div>Measured outcomes using Kirkpatrick Levels 1–3</div>
+          </div>
+          <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid rgba(200,151,58,0.2);">
+            <div class="bridge-label" style="margin-bottom:.75rem;">The result</div>
+            <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+              <div>
+                <div style="font-family:'DM Serif Display',serif; font-size:2rem; color:var(--gold);">85%</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.45); margin-top:2px;">Completion rate</div>
+              </div>
+              <div>
+                <div style="font-family:'DM Serif Display',serif; font-size:2rem; color:var(--gold);">&lt;2 wks</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.45); margin-top:2px;">Ramp-up time</div>
+              </div>
+              <div>
+                <div style="font-family:'DM Serif Display',serif; font-size:2rem; color:var(--gold);">92%</div>
+                <div style="font-size:12px; color:rgba(255,255,255,0.45); margin-top:2px;">Learner satisfaction</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MY ROLE -->
+<section id="myrole">
+  <div class="container">
+    <div class="section-label">My Contribution</div>
+    <h2 class="section-title">My role in this project</h2>
+    <p class="section-body">
+      I led this project end-to-end — from diagnosing the learning gaps to designing, building, deploying, and measuring the program's impact across the organisation.
+    </p>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="role-icon">🎨</div>
+        <div class="role-title">Instructional Design & Content Development</div>
+        <div class="role-desc">Designed all learning objectives, storyboards, and role-based content architecture. Authored all modules in Articulate Rise 360 including scenarios, quizzes, and multimedia blocks.</div>
+        <span class="role-badge">Solo-led</span>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">🏫</div>
+        <div class="role-title">LMS Deployment & Tracking</div>
+        <div class="role-desc">Managed end-to-end LMS administration — uploaded SCORM packages, configured learner enrollment by cohort, set up automated certifications, and built completion dashboards.</div>
+        <span class="role-badge">Solo-led</span>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">🤝</div>
+        <div class="role-title">Stakeholder Collaboration</div>
+        <div class="role-desc">Facilitated TNA sessions with HR heads, business leads, and role managers. Presented program design for approval, gathered SME feedback, and aligned learning outcomes to business KPIs.</div>
+        <span class="role-badge">Cross-functional</span>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">📊</div>
+        <div class="role-title">Learning Analytics & Evaluation</div>
+        <div class="role-desc">Tracked and reported on Kirkpatrick L1–L3 metrics. Used LMS analytics and survey data to iterate on content and demonstrate ROI to senior stakeholders.</div>
+        <span class="role-badge">Solo-led</span>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">🧪</div>
+        <div class="role-title">Needs Analysis & Gap Mapping</div>
+        <div class="role-desc">Conducted structured TNA/LNA interviews, mapped competency gaps by role, and translated business pain points into targeted learning solutions.</div>
+        <span class="role-badge">Solo-led</span>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">🔄</div>
+        <div class="role-title">Blended Learning Facilitation</div>
+        <div class="role-desc">Coordinated VILT sessions to complement eLearning modules. Scheduled and conducted 30-60-90 day milestone check-ins with managers and new hires.</div>
+        <span class="role-badge">Facilitated</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <div class="section-label">Measurable Impact</div>
+    <h2 class="section-title">Results that speak<br>to the bottom line</h2>
+    <p class="section-body">
+      Every metric here was achieved through thoughtful instructional design, role-tailored content architecture, and continuous performance evaluation using the Kirkpatrick model.
+    </p>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="big">150<span>+</span></div>
+        <div class="metric-title">Employees Annually</div>
+        <div class="metric-sub">Guided through structured onboarding journeys each year across all roles</div>
+      </div>
+      <div class="metric-card">
+        <div class="big"><span>↓</span>20<span>%</span></div>
+        <div class="metric-title">Faster Time-to-Productivity</div>
+        <div class="metric-sub">New hires reaching full performance benchmarks significantly sooner</div>
+      </div>
+      <div class="metric-card">
+        <div class="big">85<span>%</span></div>
+        <div class="metric-title">Completion Rate</div>
+        <div class="metric-sub">Up from 68% — achieved through engaging, bite-sized interactive modules</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- APPROACH -->
+<section id="approach" class="approach-bg">
+  <div class="container">
+    <div class="approach-grid">
+      <div>
+        <div class="section-label">Design Approach</div>
+        <h2 class="section-title">Built on ADDIE — driven by data</h2>
+        <p class="section-body">
+          The onboarding program was designed end-to-end using the ADDIE instructional design methodology, anchoring every learning decision to clear business outcomes and role-specific performance gaps.
+        </p>
+        <div class="approach-steps">
+          <div class="approach-step">
+            <div class="step-num">A</div>
+            <div class="step-body">
+              <div class="step-name">Analyse</div>
+              <div class="step-text">Conducted TNA/LNA with HR, business heads, and role managers to identify critical knowledge and skill gaps for each function.</div>
+            </div>
+          </div>
+          <div class="approach-step">
+            <div class="step-num">D</div>
+            <div class="step-body">
+              <div class="step-name">Design</div>
+              <div class="step-text">Mapped role-based learning journeys with defined competency milestones; structured content for 30–60–90 day ramp-up targets.</div>
+            </div>
+          </div>
+          <div class="approach-step">
+            <div class="step-num">D</div>
+            <div class="step-body">
+              <div class="step-name">Develop</div>
+              <div class="step-text">Built interactive modules in Articulate Rise 360 using microlearning, scenario branches, knowledge checks, and multimedia assets.</div>
+            </div>
+          </div>
+          <div class="approach-step">
+            <div class="step-num">I</div>
+            <div class="step-body">
+              <div class="step-name">Implement</div>
+              <div class="step-text">Deployed SCORM-compliant content via LMS; enrolled learners by role and cohort; enabled automated certification and reporting.</div>
+            </div>
+          </div>
+          <div class="approach-step">
+            <div class="step-num">E</div>
+            <div class="step-body">
+              <div class="step-name">Evaluate</div>
+              <div class="step-text">Tracked completion rates, assessment scores, learner satisfaction, and manager-reported productivity metrics via Kirkpatrick levels 1–3.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-top:.25rem;">Key Features</div>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--ink);margin-bottom:1rem;line-height:1.3;">What made this program effective</h3>
+        <div class="features-stack">
+          <div class="feature-card">
+            <div class="feat-icon">🎯</div>
+            <div>
+              <div class="feat-title">Role-Based Learning Paths</div>
+              <div class="feat-desc">Separate journeys designed for each function — sales, ops, product, support — ensuring relevance from day one and reducing cognitive overload.</div>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">📱</div>
+            <div>
+              <div class="feat-title">Microlearning Architecture</div>
+              <div class="feat-desc">Content chunked into 5–10 minute modules enabling self-paced progress and higher completion rates even among busy new joiners.</div>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">🔀</div>
+            <div>
+              <div class="feat-title">Scenario-Based Interactions</div>
+              <div class="feat-desc">Branching scenarios placed learners in realistic situations — reinforcing decision-making and applying knowledge before real-world usage.</div>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">📊</div>
+            <div>
+              <div class="feat-title">Automated Assessment & Tracking</div>
+              <div class="feat-desc">SCORM-compliant delivery enabled seamless LMS tracking, automated certificate issuance, and real-time completion dashboards for managers.</div>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">🔄</div>
+            <div>
+              <div class="feat-title">Blended Learning Integration</div>
+              <div class="feat-desc">eLearning modules complemented by VILT sessions and manager touchpoints at 30, 60, and 90-day milestones for holistic onboarding.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADDIE PROCESS DEEP DIVE -->
+<section id="process">
+  <div class="container">
+    <div class="section-label">Instructional Design Process</div>
+    <h2 class="section-title">Inside the Rise 360 build</h2>
+    <p class="section-body">
+      Articulate Rise 360 was selected for its responsive design, rapid authoring capabilities, and native SCORM support — making it the ideal tool to scale onboarding content across 150+ learners annually.
+    </p>
+    <div class="addie-grid">
+      <div class="addie-col">
+        <div class="addie-letter">A</div>
+        <div class="addie-word">Analyse</div>
+        <ul class="addie-points">
+          <li>Stakeholder interviews</li>
+          <li>Role-level TNA/LNA</li>
+          <li>Gap analysis mapping</li>
+          <li>KPI benchmarking</li>
+        </ul>
+      </div>
+      <div class="addie-col">
+        <div class="addie-letter">D</div>
+        <div class="addie-word">Design</div>
+        <ul class="addie-points">
+          <li>Learning objectives</li>
+          <li>Content storyboarding</li>
+          <li>Journey mapping</li>
+          <li>Assessment planning</li>
+        </ul>
+      </div>
+      <div class="addie-col">
+        <div class="addie-letter">D</div>
+        <div class="addie-word">Develop</div>
+        <ul class="addie-points">
+          <li>Rise 360 authoring</li>
+          <li>Microlearning blocks</li>
+          <li>Interactive quizzes</li>
+          <li>SCORM packaging</li>
+        </ul>
+      </div>
+      <div class="addie-col">
+        <div class="addie-letter">I</div>
+        <div class="addie-word">Implement</div>
+        <ul class="addie-points">
+          <li>LMS deployment</li>
+          <li>Cohort enrollment</li>
+          <li>Blended scheduling</li>
+          <li>Manager briefings</li>
+        </ul>
+      </div>
+      <div class="addie-col">
+        <div class="addie-letter">E</div>
+        <div class="addie-word">Evaluate</div>
+        <ul class="addie-points">
+          <li>Kirkpatrick L1–L3</li>
+          <li>Analytics reporting</li>
+          <li>Satisfaction surveys</li>
+          <li>Iterative updates</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section">
+  <div class="container">
+    <div class="section-label">Tools & Technologies</div>
+    <h2 class="section-title">The stack behind the program</h2>
+    <p class="section-body">
+      A carefully selected combination of authoring, delivery, and analytics tools ensured the program was scalable, trackable, and continuously improvable.
+    </p>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(200,151,58,0.15);">📐</div>
+        <div class="tool-name">Articulate Rise 360</div>
+        <div class="tool-desc">Primary authoring tool for all onboarding modules — responsive, block-based, SCORM-ready.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(26,122,110,0.15);">🏫</div>
+        <div class="tool-name">LMS Platform</div>
+        <div class="tool-desc">Administered 1,200+ users; managed certifications, enrollment, and reporting workflows.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(100,150,220,0.15);">📋</div>
+        <div class="tool-name">SCORM / xAPI</div>
+        <div class="tool-desc">Compliance standards enabling automated tracking, completion data, and audit trails.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(180,100,60,0.15);">📊</div>
+        <div class="tool-name">Tableau & Excel</div>
+        <div class="tool-desc">Dashboard reporting and learning analytics to measure effectiveness and iterate on content.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTIFACTS -->
+<section id="artifacts">
+  <div class="container">
+    <div class="section-label">Design Samples</div>
+    <h2 class="section-title">Artifacts from the build</h2>
+    <p class="section-body">
+      A glimpse into the real-world business use cases that drove the instructional design — from module screens to scenario interactions and knowledge checks.
+    </p>
+    <div class="artifacts-grid">
+      <div class="artifact-card">
+        <div class="artifact-preview rise">
+          <div class="artifact-mock">
+            <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em;">Rise 360 · Module Screen</div>
+            <div class="mock-bar" style="width:75%;"></div>
+            <div class="mock-line w90"></div>
+            <div class="mock-line w80"></div>
+            <div class="mock-line w60"></div>
+            <div style="margin-top:.75rem;display:flex;gap:.5rem;">
+              <div style="height:40px;width:40%;background:rgba(200,151,58,0.2);border-radius:4px;border:1px solid rgba(200,151,58,0.3);"></div>
+              <div style="height:40px;flex:1;background:rgba(255,255,255,0.05);border-radius:4px;border:1px solid rgba(255,255,255,0.1);"></div>
+            </div>
+            <div class="mock-btn">Continue →</div>
+          </div>
+        </div>
+        <div class="artifact-info">
+          <div class="artifact-type">Articulate Rise 360</div>
+          <div class="artifact-title">Role-Based Module — Pre-boarding Essentials</div>
+          <div class="artifact-desc">Responsive block-based layout with branded visuals, policy overview, and culture intro. Deployed as SCORM 1.2 via LMS.</div>
+        </div>
+      </div>
+      <div class="artifact-card">
+        <div class="artifact-preview scenario">
+          <div class="artifact-mock">
+            <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em;">Scenario · Branching</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:.75rem;line-height:1.5;">A client escalates a payroll query. What do you do first?</div>
+            <div class="mock-choice"><div class="mock-radio sel"></div><div style="font-size:10px;color:rgba(255,255,255,0.55);">Acknowledge & escalate to HR lead</div></div>
+            <div class="mock-choice"><div class="mock-radio"></div><div style="font-size:10px;color:rgba(255,255,255,0.4);">Resolve independently without logging</div></div>
+            <div class="mock-choice"><div class="mock-radio"></div><div style="font-size:10px;color:rgba(255,255,255,0.4);">Defer to next week's review cycle</div></div>
+            <div class="mock-btn" style="margin-top:.6rem;">Submit Answer</div>
+          </div>
+        </div>
+        <div class="artifact-info">
+          <div class="artifact-type">Branching Scenario</div>
+          <div class="artifact-title">Real-World Decision Scenario — Client Handling</div>
+          <div class="artifact-desc">3-branch scenario placing learners in real work situations. Immediate feedback with consequence-based narration for each path.</div>
+        </div>
+      </div>
+      <div class="artifact-card">
+        <div class="artifact-preview quiz">
+          <div class="artifact-mock">
+            <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em;">Knowledge Check · Q3 of 5</div>
+            <div class="mock-bar short" style="background:rgba(200,151,58,0.5);"></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin:.75rem 0 .6rem;line-height:1.5;">Which Kirkpatrick level measures on-the-job behaviour change?</div>
+            <div class="mock-choice"><div class="mock-radio"></div><div style="font-size:10px;color:rgba(255,255,255,0.4);">Level 1 — Reaction</div></div>
+            <div class="mock-choice"><div class="mock-radio"></div><div style="font-size:10px;color:rgba(255,255,255,0.4);">Level 2 — Learning</div></div>
+            <div class="mock-choice"><div class="mock-radio sel"></div><div style="font-size:10px;color:rgba(255,255,255,0.55);">Level 3 — Behaviour ✓</div></div>
+          </div>
+        </div>
+        <div class="artifact-info">
+          <div class="artifact-type">Assessment Design</div>
+          <div class="artifact-title">End-of-Module Knowledge Check</div>
+          <div class="artifact-desc">5-question formative assessment with immediate feedback. SCORM-tracked scores feed into LMS completion dashboard and certification logic.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="container">
+    <div class="section-label">Business Outcomes</div>
+    <h2 class="section-title">Before &amp; after — the evidence</h2>
+    <p class="section-body">
+      Outcomes were measured using Kirkpatrick Levels 1 through 3 — from learner reaction to actual on-the-job performance change.
+    </p>
+    <div class="outcomes-grid">
+      <div>
+        <div class="outcome-item">
+          <div class="outcome-bar"></div>
+          <div>
+            <div class="outcome-title">Time-to-Productivity Reduced by 20%</div>
+            <div class="outcome-desc">New hires reached full performance benchmarks significantly faster following the structured learning path, reducing manager dependency and support overhead in the first 90 days.</div>
+          </div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-bar"></div>
+          <div>
+            <div class="outcome-title">Completion Rates: 68% → 85%</div>
+            <div class="outcome-desc">The redesigned program with microlearning, interactive scenarios, and automated nudges drove a substantial improvement in learner completion across all onboarding cohorts.</div>
+          </div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-bar"></div>
+          <div>
+            <div class="outcome-title">92% Learner Satisfaction</div>
+            <div class="outcome-desc">Maintained consistently high learner satisfaction scores through well-paced, relevant, and visually engaging content tailored to each role.</div>
+          </div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-bar"></div>
+          <div>
+            <div class="outcome-title">LMS Support Queries Down 30%</div>
+            <div class="outcome-desc">Clearer self-paced pathways, embedded FAQs, and automated certifications reduced the volume of learner support queries handled by the L&D team.</div>
+          </div>
+        </div>
+      </div>
+      <div class="comparison-card">
+        <div class="compare-title">Before vs. After — Key Metrics</div>
+        <div class="compare-row">
+          <div class="compare-label">Course Completion Rate</div>
+          <div style="position:relative; height:8px; background:var(--border); border-radius:4px; overflow:hidden;">
+            <div style="position:absolute;top:0;left:0;height:100%;width:68%;background:#d1d9e6;border-radius:4px;"></div>
+            <div style="position:absolute;top:0;left:0;height:100%;width:85%;background:var(--gold);border-radius:4px;opacity:0.9;"></div>
+          </div>
+          <div class="bar-vals">
+            <span class="bar-val-label">Before: <span>68%</span></span>
+            <span class="bar-val-label" style="color:var(--gold);">After: <strong>85%</strong></span>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label">Learner Satisfaction Score</div>
+          <div style="position:relative; height:8px; background:var(--border); border-radius:4px; overflow:hidden;">
+            <div style="position:absolute;top:0;left:0;height:100%;width:78%;background:#d1d9e6;border-radius:4px;"></div>
+            <div style="position:absolute;top:0;left:0;height:100%;width:92%;background:var(--gold);border-radius:4px;opacity:0.9;"></div>
+          </div>
+          <div class="bar-vals">
+            <span class="bar-val-label">Before: <span>~78%</span></span>
+            <span class="bar-val-label" style="color:var(--gold);">After: <strong>92%</strong></span>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label">LMS Support Tickets</div>
+          <div style="position:relative; height:8px; background:var(--border); border-radius:4px; overflow:hidden;">
+            <div style="position:absolute;top:0;left:0;height:100%;width:100%;background:#d1d9e6;border-radius:4px;"></div>
+            <div style="position:absolute;top:0;left:0;height:100%;width:70%;background:var(--teal);border-radius:4px;opacity:0.85;"></div>
+          </div>
+          <div class="bar-vals">
+            <span class="bar-val-label">Baseline: <span>100%</span></span>
+            <span class="bar-val-label" style="color:var(--teal);">Reduced by: <strong>30%</strong></span>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label">Partner Ramp-up Time</div>
+          <div style="position:relative; height:8px; background:var(--border); border-radius:4px; overflow:hidden;">
+            <div style="position:absolute;top:0;left:0;height:100%;width:100%;background:#d1d9e6;border-radius:4px;"></div>
+            <div style="position:absolute;top:0;left:0;height:100%;width:50%;background:var(--teal);border-radius:4px;opacity:0.85;"></div>
+          </div>
+          <div class="bar-vals">
+            <span class="bar-val-label">Before: <span>4 weeks</span></span>
+            <span class="bar-val-label" style="color:var(--teal);">After: <strong>&lt;2 weeks</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="container" style="text-align:center;">
+    <div class="section-label">Design Philosophy</div>
+    <h2 class="section-title">Learning that earns its place</h2>
+    <div class="quote-block">
+      <div class="quote-text">
+        "Every module in this program had to earn its place in the journey — if it didn't directly close a performance gap or accelerate role readiness, it didn't make the cut."
+      </div>
+      <div class="quote-attr"><strong>Poornima K</strong> · L&D Specialist &amp; Instructional Designer · ZingHR</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="about-card">
+          <div class="avatar">PK</div>
+          <div class="about-name">Poornima K</div>
+          <div class="about-title">L&D Specialist · Instructional Designer<br>LMS Administrator · HRMS Trainer</div>
+          <p style="font-size:13px;color:var(--ink-muted);line-height:1.7;margin-top:.75rem;">
+            10+ years of experience in HR and Learning & Development. Based in Mumbai, India. Specialised in SaaS workforce enablement and HRMS product training across India, SEA, and MEA regions.
+          </p>
+          <div class="about-tags">
+            <span class="tag">ADDIE</span>
+            <span class="tag">Articulate Rise 360</span>
+            <span class="tag">LMS Admin</span>
+            <span class="tag">SCORM</span>
+            <span class="tag">Kirkpatrick</span>
+            <span class="tag">Microlearning</span>
+            <span class="tag">HRMS Training</span>
+            <span class="tag">Gamification</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">About the Designer</div>
+        <h2 class="section-title" style="margin-bottom:1rem;">Credentials &amp; experience</h2>
+        <div class="exp-items">
+          <div class="exp-item">
+            <div class="exp-role">L&D Specialist · HRMS Product Trainer</div>
+            <div class="exp-org">ZingHR · Mumbai</div>
+            <div class="exp-period">Apr 2024 – Present</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-role">HR Executive – Training &amp; International Recruitment</div>
+            <div class="exp-org">Receptive Solutions Pvt. Ltd. · Mumbai</div>
+            <div class="exp-period">Dec 2022 – Mar 2024</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-role">HR Coordinator – Training and Development</div>
+            <div class="exp-org">Creador Solutions Pvt. Ltd. · Chennai</div>
+            <div class="exp-period">Feb 2015 – May 2019</div>
+          </div>
+        </div>
+        <ul class="certs" style="margin-top:2rem;">
+          <li class="cert-item">
+            <div class="cert-dot"></div>
+            <div class="cert-text">
+              <strong>Instructional Design Specialization</strong>
+              University of Illinois · 2026
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-dot"></div>
+            <div class="cert-text">
+              <strong>LMS Administration and Analytics</strong>
+              LinkedIn Learning · 2026
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-dot"></div>
+            <div class="cert-text">
+              <strong>Articulate Storyline &amp; Rise</strong>
+              LinkedIn Learning · 2026
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-dot"></div>
+            <div class="cert-text">
+              <strong>PG Diploma – Data Science &amp; Visualisation</strong>
+              Top Mentor Academy · 2020
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="section-label" style="color:rgba(200,151,58,0.9);">What's Next</div>
+      <h2 class="section-title">Interested in working together?</h2>
+      <p class="section-body">
+        I design learning experiences that close real performance gaps — not just tick compliance boxes. Let's talk about what your team needs.
+      </p>
+      <div class="cta-buttons">
+        <a href="mailto:purnimasaai@gmail.com" class="btn-primary">✉ Contact me</a>
+        <a href="https://linkedin.com/in/poornima-krishnan-6565221b4" class="btn-ghost" target="_blank">View LinkedIn profile →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Poornima K</strong> · L&amp;D Specialist &amp; Instructional Designer</p>
+  <p style="margin-top:.5rem;">
+    <a href="mailto:purnimasaai@gmail.com">purnimasaai@gmail.com</a> &nbsp;·&nbsp;
+    Mumbai, India &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/poornima-krishnan-6565221b4">LinkedIn</a>
+  </p>
+  <p style="margin-top:1.5rem; font-size:12px; opacity:.5;">Portfolio · Onboarding Learning Path (Articulate Rise 360)</p>
+</footer>
+
+</body>
+</html>
